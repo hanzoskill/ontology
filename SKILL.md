@@ -64,11 +64,28 @@ Policy: { scope, rule, enforcement }
 
 Default: `memory/ontology/graph.jsonl`
 
+Every operation is a single-line JSON object. The `entity` wrapper pattern keeps all entity data (id, type, properties) consistently nested — no special cases for different ops.
+
 ```jsonl
-{"op":"create","entity":{"id":"p_001","type":"Person","properties":{"name":"Alice"}}}
+{"op":"create","entity":{"id":"p_001","type":"Person","properties":{"name":"Alice","email":"alice@example.com"}}}
 {"op":"create","entity":{"id":"proj_001","type":"Project","properties":{"name":"Website Redesign","status":"active"}}}
+{"op":"update","entity":{"id":"proj_001","properties":{"status":"paused"}}}
+{"op":"delete","entity":{"id":"old_task_001"}}
 {"op":"relate","from":"proj_001","rel":"has_owner","to":"p_001"}
+{"op":"unrelate","from":"proj_001","rel":"has_owner","to":"p_001"}
 ```
+
+**Field summary by op:**
+
+| Op | Required fields | Notes |
+|---|---|---|
+| `create` | `entity.id`, `entity.type`, `entity.properties` | Full entity definition |
+| `update` | `entity.id`, `entity.properties` | Properties are merged into existing entity |
+| `delete` | `entity.id` | Removes entity; relations are not auto-deleted |
+| `relate` | `from`, `rel`, `to` | No `id` needed; relations are independent records |
+| `unrelate` | `from`, `rel`, `to` | Removes the matching relation |
+
+**Note:** `update` and `delete` use the same `entity{}` structure as `create` for consistency. All entity ids live in one place — `entity.id` — rather than split between top-level and nested.
 
 Query via scripts or direct file ops. For complex graphs, migrate to SQLite.
 

@@ -52,12 +52,23 @@ def load_graph(path: str) -> tuple[dict, list]:
                 entity = record["entity"]
                 entities[entity["id"]] = entity
             elif op == "update":
-                entity_id = record["id"]
+                # Consistent with create: entity must be present with id
+                entity_record = record.get("entity")
+                if not entity_record:
+                    raise ValueError(f"update op missing entity: {record}")
+                entity_id = entity_record.get("id")
+                if not entity_id:
+                    raise ValueError(f"update op entity missing id: {record}")
                 if entity_id in entities:
-                    entities[entity_id]["properties"].update(record.get("properties", {}))
+                    entities[entity_id]["properties"].update(entity_record.get("properties", {}))
                     entities[entity_id]["updated"] = record.get("timestamp")
             elif op == "delete":
-                entity_id = record["id"]
+                entity_record = record.get("entity")
+                if not entity_record:
+                    raise ValueError(f"delete op missing entity: {record}")
+                entity_id = entity_record.get("id")
+                if not entity_id:
+                    raise ValueError(f"delete op entity missing id: {record}")
                 entities.pop(entity_id, None)
             elif op == "relate":
                 relations.append({

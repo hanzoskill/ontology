@@ -1,11 +1,23 @@
 {
-  "owner": "oswalpalash",
+  "owner": "devbotnatanael-hub",
   "slug": "ontology",
   "displayName": "Ontology",
   "latest": {
-    "version": "0.1.0",
-    "publishedAt": 1769415435751,
-    "commit": "https://github.com/bot/skills/commit/10440c8fbcf525c7ff9a0a42265ffcc7df594d70"
+    "version": "0.2.0",
+    "publishedAt": 1746698400000,
+    "commit": "https://github.com/devbotnatanael-hub/ontology/commit/fix-load-graph-entity-pattern",
+    "note": "Consistent entity{} pattern for all ops. Opción A fix."
   },
-  "history": []
+  "history": [
+    {
+      "version": "0.2.0",
+      "change": "Consistent entity{} wrapper for create/update/delete. load_graph() now validates entity presence. SKILL.md documents all op formats.",
+      "author": "DoctorNTNL <devbotnatanael+doctor@gmail.com>",
+      "date": "2026-05-08"
+    },
+    {
+      "version": "0.1.0",
+      "change": "Initial import by oswalpalash"
+    }
+  ]
 }
